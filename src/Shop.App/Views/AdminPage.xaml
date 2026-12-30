@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.Views.AdminPage" Title="Admin Panel" BackgroundColor="#f7f8fa">
+    <ScrollView><VerticalStackLayout Padding="16" Spacing="12">
+        <Label Text="🛠️ Admin Panel" FontSize="24" FontAttributes="Bold" />
+        <Label Text="📊 Sales Report" FontAttributes="Bold" FontSize="17" />
+        <Frame CornerRadius="12" Padding="12" BackgroundColor="White">
+            <Label Text="{Binding ReportText}" FontSize="12" />
+        </Frame>
+        <Label Text="➕ Naya Product" FontAttributes="Bold" FontSize="17" />
+        <Entry Placeholder="Product name" Text="{Binding NewProductName}" />
+        <Entry Placeholder="Price (₹)" Keyboard="Numeric" Text="{Binding NewProductPrice}" />
+        <Entry Placeholder="Stock" Keyboard="Numeric" Text="{Binding NewProductStock}" />
+        <Button Text="Product Add Karo" Command="{Binding AddProductCommand}" />
+        <Label Text="📦 Orders (status aage badhao)" FontAttributes="Bold" FontSize="17" />
+        <CollectionView ItemsSource="{Binding Orders}">
+            <CollectionView.ItemTemplate><DataTemplate>
+                <Frame CornerRadius="12" Padding="12" Margin="0,4" BackgroundColor="White">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding OrderNumber}" FontAttributes="Bold" />
+                            <Label Text="{Binding StatusText}" TextColor="#e5322d" />
+                            <Label Text="{Binding Total, StringFormat='₹{0:0}'}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1" Text="Next Status →" FontSize="12" VerticalOptions="Center"
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.AdvanceStatusCommand}"
+                            CommandParameter="{Binding .}" />
+                    </Grid>
+                </Frame>
+            </DataTemplate></CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout></ScrollView>
+</ContentPage>

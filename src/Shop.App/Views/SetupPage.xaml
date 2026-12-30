@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.Views.SetupPage" Title="Store Setup" BackgroundColor="#f7f8fa">
+    <ScrollView><VerticalStackLayout Padding="20" Spacing="12">
+        <Label Text="🚀 5-Minute Store Setup" FontSize="26" FontAttributes="Bold" />
+        <Label Text="WordPress ki tarah — kuch jaankari bharo, store taiyaar!" TextColor="#65676b" />
+        <Label Text="Store ki jaankari" FontAttributes="Bold" FontSize="17" />
+        <Entry Placeholder="Store name *" Text="{Binding StoreName}" />
+        <Entry Placeholder="Tagline" Text="{Binding Tagline}" />
+        <Entry Placeholder="Theme (Classic/Minimal/Dark)" Text="{Binding Theme}" />
+        <Entry Placeholder="Brand color (#e5322d)" Text="{Binding PrimaryColor}" />
+        <Entry Placeholder="Phone / WhatsApp" Keyboard="Telephone" Text="{Binding Phone}" />
+        <Entry Placeholder="Store address" Text="{Binding Address}" />
+        <Label Text="Shipping" FontAttributes="Bold" FontSize="17" />
+        <Entry Placeholder="Shipping fee (₹)" Keyboard="Numeric" Text="{Binding ShippingFee}" />
+        <Entry Placeholder="Free shipping above (₹)" Keyboard="Numeric" Text="{Binding FreeShippingAbove}" />
+        <Label Text="Admin account" FontAttributes="Bold" FontSize="17" />
+        <Entry Placeholder="Admin name *" Text="{Binding AdminName}" />
+        <Entry Placeholder="Admin email *" Keyboard="Email" Text="{Binding AdminEmail}" />
+        <Entry Placeholder="Admin password (min 8) *" IsPassword="True" Text="{Binding AdminPassword}" />
+        <HorizontalStackLayout Spacing="10">
+            <CheckBox IsChecked="{Binding SeedDemoData}" />
+            <Label Text="Demo products add karo" VerticalOptions="Center" />
+        </HorizontalStackLayout>
+        <Button Text="🎉 Mera Store Banao" FontSize="17" Command="{Binding CreateStoreCommand}" />
+    </VerticalStackLayout></ScrollView>
+</ContentPage>

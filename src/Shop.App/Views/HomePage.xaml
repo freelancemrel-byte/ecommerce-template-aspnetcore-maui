@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.Views.HomePage" Title="Home" BackgroundColor="#f7f8fa">
+    <RefreshView IsRefreshing="{Binding IsBusy}" Command="{Binding LoadCommand}">
+    <ScrollView><VerticalStackLayout Padding="16" Spacing="14">
+        <Label Text="{Binding StoreName}" FontSize="30" FontAttributes="Bold" />
+        <Label Text="{Binding Tagline}" TextColor="#65676b" />
+        <CollectionView ItemsSource="{Binding Banners}" HeightRequest="90">
+            <CollectionView.ItemsLayout><LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" /></CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate><DataTemplate>
+                <Frame BackgroundColor="#e5322d" CornerRadius="14" Padding="18" WidthRequest="300">
+                    <Label Text="{Binding Title}" TextColor="White" FontAttributes="Bold" FontSize="17" />
+                </Frame>
+            </DataTemplate></CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label Text="Categories" FontSize="20" FontAttributes="Bold" />
+        <CollectionView ItemsSource="{Binding Categories}" HeightRequest="46">
+            <CollectionView.ItemsLayout><LinearItemsLayout Orientation="Horizontal" ItemSpacing="8" /></CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate><DataTemplate>
+                <Frame CornerRadius="20" Padding="16,8" BackgroundColor="White">
+                    <Label Text="{Binding Name}" FontAttributes="Bold" />
+                </Frame>
+            </DataTemplate></CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label Text="⭐ Featured Products" FontSize="20" FontAttributes="Bold" />
+        <CollectionView ItemsSource="{Binding Featured}">
+            <CollectionView.ItemsLayout><GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="10" VerticalItemSpacing="10" /></CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate><DataTemplate>
+                <Frame CornerRadius="14" Padding="12" BackgroundColor="White">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenProductCommand}" CommandParameter="{Binding .}" />
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="🛍️" FontSize="40" HorizontalOptions="Center" />
+                        <Label Text="{Binding Name}" FontAttributes="Bold" />
+                        <Label Text="{Binding PriceText}" TextColor="#e5322d" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Frame>
+            </DataTemplate></CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout></ScrollView>
+    </RefreshView>
+</ContentPage>

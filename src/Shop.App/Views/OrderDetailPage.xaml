@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.Views.OrderDetailPage" Title="Order Tracking">
+    <ScrollView><VerticalStackLayout Padding="20" Spacing="12">
+        <Label x:Name="TitleLabel" FontSize="22" FontAttributes="Bold" />
+        <Label x:Name="StatusLabel" TextColor="#e5322d" FontAttributes="Bold" FontSize="17" />
+        <Label x:Name="ItemsLabel" />
+        <Label Text="🚚 Tracking" FontAttributes="Bold" FontSize="17" />
+        <Label x:Name="TrackingLabel" />
+        <Button Text="🧾 Invoice Print / PDF" Clicked="OnInvoice" />
+    </VerticalStackLayout></ScrollView>
+</ContentPage>

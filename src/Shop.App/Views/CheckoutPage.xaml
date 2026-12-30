@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.Views.CheckoutPage" Title="Checkout">
+    <ScrollView><VerticalStackLayout Padding="20" Spacing="12">
+        <Label Text="🧾 Checkout" FontSize="24" FontAttributes="Bold" />
+        <Entry x:Name="NameEntry" Placeholder="Poora naam *" />
+        <Entry x:Name="PhoneEntry" Placeholder="Phone *" Keyboard="Telephone" />
+        <Entry x:Name="AddressEntry" Placeholder="Address *" />
+        <Entry x:Name="CityEntry" Placeholder="City *" />
+        <Entry x:Name="PincodeEntry" Placeholder="Pincode *" Keyboard="Numeric" />
+        <Entry x:Name="CouponEntry" Placeholder="Coupon code (WELCOME10)" />
+        <Picker x:Name="PaymentPicker" Title="Payment method">
+            <Picker.Items><x:String>COD</x:String><x:String>Razorpay (UPI/Card)</x:String><x:String>Stripe (Card)</x:String></Picker.Items>
+        </Picker>
+        <Button Text="Order Place Karo ✅" Clicked="OnPlaceOrder" />
+    </VerticalStackLayout></ScrollView>
+</ContentPage>

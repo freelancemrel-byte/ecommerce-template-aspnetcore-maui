@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.Views.AccountPage" Title="Account" BackgroundColor="#f7f8fa">
+    <ScrollView><VerticalStackLayout Padding="20" Spacing="12">
+        <Label Text="👤 Account" FontSize="26" FontAttributes="Bold" />
+        <Label Text="{Binding Status}" TextColor="#65676b" />
+        <Entry Placeholder="Name (register ke liye)" Text="{Binding Name}" />
+        <Entry Placeholder="Email" Keyboard="Email" Text="{Binding Email}" />
+        <Entry Placeholder="Phone" Keyboard="Telephone" Text="{Binding Phone}" />
+        <Entry Placeholder="Password" IsPassword="True" Text="{Binding Password}" />
+        <Button Text="Login" Command="{Binding LoginCommand}" />
+        <Button Text="Register" BackgroundColor="#333" Command="{Binding RegisterCommand}" />
+        <Button Text="🛠️ Admin Panel" BackgroundColor="#0b5cad" Command="{Binding OpenAdminCommand}" />
+        <Button Text="Logout" BackgroundColor="#eee" TextColor="#333" Command="{Binding LogoutCommand}" />
+    </VerticalStackLayout></ScrollView>
+</ContentPage>

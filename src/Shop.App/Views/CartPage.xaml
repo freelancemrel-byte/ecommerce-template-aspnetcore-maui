@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.Views.CartPage" Title="Cart" BackgroundColor="#f7f8fa">
+    <VerticalStackLayout Padding="16" Spacing="12">
+        <Label Text="🛒 Your Cart" FontSize="24" FontAttributes="Bold" />
+        <CollectionView ItemsSource="{Binding Items}">
+            <CollectionView.ItemTemplate><DataTemplate>
+                <Frame CornerRadius="12" Padding="12" Margin="0,4" BackgroundColor="White">
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Product.Name}" FontAttributes="Bold" />
+                            <Label Text="{Binding Quantity, StringFormat='Qty: {0}'}" TextColor="#65676b" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Text="{Binding Total, StringFormat='₹{0:0}'}" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Button Grid.Column="2" Text="✕" BackgroundColor="#eee" TextColor="#333"
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RemoveCommand}"
+                            CommandParameter="{Binding .}" />
+                    </Grid>
+                </Frame>
+            </DataTemplate></CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label Text="{Binding Total, StringFormat='Total: ₹{0:0}'}" FontSize="20" FontAttributes="Bold" />
+        <Button Text="Checkout →" Command="{Binding CheckoutCommand}" />
+    </VerticalStackLayout>
+</ContentPage>
